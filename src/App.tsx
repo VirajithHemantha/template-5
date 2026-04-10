@@ -92,7 +92,7 @@ const BackgroundMusic: React.FC = () => {
       <audio
         ref={audioRef}
         loop
-        src="https://cdn.pixabay.com/audio/2024/09/24/audio_92403615f0.mp3"
+        src="/BackgroundMusic.mp3"
       />
     </div>
   );
