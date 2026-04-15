@@ -228,98 +228,28 @@ const AnimatedFlightPaths = () => {
 
 const PassportCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   return (
-    <motion.div
-      initial={{ rotateY: 0, scale: 0.9, opacity: 0 }}
-      animate={{ rotateY: 0, scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.05, rotateY: -10 }}
-      onClick={onOpen}
-      className="relative w-full max-w-[440px] aspect-[3/4.8] bg-slate-950 rounded-r-[2rem] md:rounded-r-[3rem] cursor-pointer passport-shadow flex flex-col items-center justify-between py-12 md:py-16 px-8 md:px-12 border-l-[6px] md:border-l-[10px] border-black/60 overflow-hidden group shadow-[0_50px_100px_-20px_rgba(0,0,0,1)]"
-    >
-      {/* Premium Texture Overlay */}
-      <div className="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/leather.png')]" />
-      <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/40 pointer-events-none" />
-
-      <div className="text-center z-10 w-full flex flex-col items-center">
-        <h1 className="font-serif text-6xl tracking-[0.02em] gold-gradient uppercase mb-2 font-black drop-shadow-2xl">
-          WEDDING
-        </h1>
-        <div className="w-full flex items-center gap-4 justify-center">
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-passport-gold/40" />
-          <p className="font-serif text-sm tracking-[0.3em] text-passport-gold uppercase font-black opacity-80">
-            TICKET
-          </p>
-          <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-passport-gold/40" />
-        </div>
-      </div>
-
-      {/* Central Compass Rose Graphic */}
-      <div className="relative z-10 w-full flex justify-center items-center py-12">
-        <div className="relative w-72 h-72 flex items-center justify-center">
-          {/* Compass SVG */}
-          <svg viewBox="0 0 200 200" className="w-full h-full text-passport-gold drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] group-hover:rotate-[360deg] transition-transform duration-[4000ms] ease-in-out">
-            <defs>
-              <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#d4af37" />
-                <stop offset="50%" stopColor="#f9e29c" />
-                <stop offset="100%" stopColor="#b8860b" />
-              </linearGradient>
-            </defs>
-            {/* Outer Circle with ticks */}
-            <circle cx="100" cy="100" r="48" fill="none" stroke="url(#goldGradient)" strokeWidth="1.5" />
-            <circle cx="100" cy="100" r="44" fill="none" stroke="url(#goldGradient)" strokeWidth="0.5" strokeDasharray="1 3" />
-
-            {/* Main Compass Points */}
-            <path d="M100,10 L115,90 L100,105 L85,90 Z" fill="url(#goldGradient)" /> {/* North */}
-            <path d="M100,190 L85,110 L100,95 L115,110 Z" fill="url(#goldGradient)" opacity="0.8" /> {/* South */}
-            <path d="M190,100 L110,85 L95,100 L110,115 Z" fill="url(#goldGradient)" /> {/* East */}
-            <path d="M10,100 L90,115 L105,100 L90,85 Z" fill="url(#goldGradient)" opacity="0.8" /> {/* West */}
-
-            {/* Inner Circle */}
-            <circle cx="100" cy="100" r="12" fill="none" stroke="url(#goldGradient)" strokeWidth="2" />
-            <circle cx="100" cy="100" r="6" fill="url(#goldGradient)" />
-          </svg>
-
-          {/* Icons at Cardinal Points */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4">
-            <Heart className="w-8 h-8 text-passport-gold fill-passport-gold drop-shadow-lg" />
-          </div>
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-6">
-            <Plane className="w-10 h-10 text-passport-gold drop-shadow-lg -rotate-45" />
-          </div>
-
-          {/* Initials with premium look */}
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 flex flex-col items-center">
-            <span className="font-serif text-5xl text-passport-gold font-black drop-shadow-2xl">H</span>
-            <div className="w-1 h-8 bg-gradient-to-b from-passport-gold/60 to-transparent" />
-          </div>
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 flex flex-col items-center">
-            <span className="font-serif text-5xl text-passport-gold font-black drop-shadow-2xl">U</span>
-            <div className="w-1 h-8 bg-gradient-to-b from-passport-gold/60 to-transparent" />
-          </div>
-        </div>
-      </div>
-
-      <div className="text-center z-10 w-full mb-8">
-        <p className="font-serif text-3xl tracking-[0.1em] text-passport-gold uppercase font-black drop-shadow-lg italic">
-          Hiruni & Umesh
-        </p>
-        <p className="font-mono text-[9px] text-passport-gold/40 uppercase tracking-[0.5em] mt-3 font-bold">
-          The Journey Begins • 2026
-        </p>
-      </div>
-
+    <div className="w-full h-full relative cursor-pointer group" onClick={onOpen}>
+      <img
+        src="/1.png"
+        alt="Hiruni & Umesh Wedding Invitation"
+        className="w-full h-full object-cover"
+      />
+      
       {/* Interactive Hint */}
       <motion.div
-        animate={{ opacity: [0.4, 0.8, 0.4], y: [0, -5, 0] }}
+        animate={{ opacity: [0.6, 1, 0.6], y: [0, -5, 0] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 flex flex-col items-center gap-2"
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 pointer-events-none"
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-passport-gold/60 to-transparent" />
-        <p className="text-passport-gold/50 text-[9px] uppercase tracking-[0.4em] font-black">
+        <div className="w-[1px] h-12 bg-gradient-to-b from-white/60 to-transparent" />
+        <p className="text-white text-[10px] uppercase tracking-[0.4em] font-black drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           Tap to Open
         </p>
       </motion.div>
-    </motion.div>
+      
+      {/* Subtle Darkening Overlay */}
+      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
+    </div>
   );
 };
 
@@ -668,6 +598,38 @@ const VenuePage: React.FC<PageProps> = ({ onNext, onPrev }) => {
 
 const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
   const [rsvp, setRsvp] = useState<string | null>(null);
+  const [name, setName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // --- CONFIGURATION ---
+  // 1. Deploy the Google Apps Script provided in google_apps_script.js
+  // 2. Paste your Web App URL here:
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi2YxIVKErqKB5wrrPJ8RFZ2K2mJFrWXyFibpg5EgZaj571xMWYzsoqsu-1dkNaHjY/exec'; // REPLACE THIS
+
+  const handleSubmit = async () => {
+    if (!name || !rsvp) return;
+    setIsSubmitting(true);
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name,
+          attendance: rsvp === 'yes' ? 'Attending' : 'Regret',
+        }),
+      });
+      setIsSubmitted(true);
+    } catch (error) {
+      console.error('Error submitting RSVP:', error);
+      alert('Connectivity issue. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="w-full h-full bg-white p-0 flex flex-col text-slate-900 relative overflow-hidden">
@@ -710,9 +672,16 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
         </div>
 
         <div className="flex justify-between items-end mb-8 md:mb-12 border-b border-slate-100 pb-4 md:pb-8">
-          <div>
+          <div className="flex-1">
             <p className="font-mono text-[7px] md:text-[8px] text-slate-400 uppercase font-black mb-1 md:mb-2 tracking-widest">Passenger Name</p>
-            <p className="font-serif text-xl md:text-3xl font-black text-passport-navy leading-none">MR./MRS.</p>
+            <input
+              type="text"
+              placeholder="YOUR NAME"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={isSubmitted || isSubmitting}
+              className="w-full font-serif text-xl md:text-3xl font-black text-passport-navy leading-none bg-transparent border-b-2 border-dashed border-slate-100 focus:border-passport-gold outline-none placeholder:text-slate-100 uppercase transition-colors"
+            />
           </div>
           <div className="text-right">
             <p className="font-mono text-[7px] md:text-[8px] text-slate-400 uppercase font-black mb-1 md:mb-2 tracking-widest">Ticket ID</p>
@@ -757,11 +726,12 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
 
           <div className="flex flex-col sm:flex-row gap-3 md:gap-8 sm:px-4">
             <button
-              onClick={() => setRsvp('yes')}
+              onClick={() => !isSubmitted && setRsvp('yes')}
+              disabled={isSubmitted || isSubmitting}
               className={`flex-1 py-4 md:py-8 rounded-2xl md:rounded-3xl border transition-all duration-700 flex flex-row sm:flex-col items-center justify-center gap-3 md:gap-4 group relative overflow-hidden ${rsvp === 'yes'
                   ? 'bg-passport-navy text-white border-passport-navy shadow-xl md:shadow-[0_20px_50px_rgba(15,23,42,0.3)]'
                   : 'border-slate-100 bg-slate-50/30'
-                }`}
+                } ${isSubmitted ? 'opacity-50 cursor-default' : ''}`}
             >
               <div className={`w-10 md:w-14 h-10 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-500 shrink-0 ${rsvp === 'yes' ? 'bg-white shadow-2xl rotate-12' : 'bg-white shadow-sm'}`}>
                 <Heart className={`w-5 md:w-7 h-5 md:h-7 ${rsvp === 'yes' ? 'fill-passport-gold text-passport-gold' : 'text-slate-300'}`} />
@@ -769,11 +739,12 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
               <span className="font-black text-[9px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.3em] leading-none">Accept</span>
             </button>
             <button
-              onClick={() => setRsvp('no')}
+              onClick={() => !isSubmitted && setRsvp('no')}
+              disabled={isSubmitted || isSubmitting}
               className={`flex-1 py-4 md:py-8 rounded-2xl md:rounded-3xl border transition-all duration-700 flex flex-row sm:flex-col items-center justify-center gap-3 md:gap-4 group relative overflow-hidden ${rsvp === 'no'
                   ? 'bg-slate-900 text-white border-slate-900 shadow-xl'
                   : 'border-slate-100 bg-slate-50/30'
-                }`}
+                } ${isSubmitted ? 'opacity-50 cursor-default' : ''}`}
             >
               <div className={`w-10 md:w-14 h-10 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-500 shrink-0 ${rsvp === 'no' ? 'bg-red-600/10' : 'bg-white shadow-sm'}`}>
                 <Plane className={`w-5 md:w-7 h-5 md:h-7 rotate-180 ${rsvp === 'no' ? 'text-red-500' : 'text-slate-300'}`} />
@@ -783,17 +754,40 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
           </div>
 
           <AnimatePresence>
-            {rsvp && (
+            {rsvp && !isSubmitted && (
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="p-8 bg-slate-50 rounded-3xl text-center border border-slate-100 shadow-inner"
+                className="space-y-4"
               >
-                <p className="text-[11px] font-black uppercase tracking-widest text-passport-navy mb-1">Status Confirmed</p>
-                <p className="text-sm font-medium text-slate-500 italic">
+                <button
+                  onClick={handleSubmit}
+                  disabled={!name || isSubmitting}
+                  className={`w-full py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] transition-all duration-500 ${
+                    !name || isSubmitting
+                      ? 'bg-slate-100 text-slate-300 cursor-not-allowed'
+                      : 'bg-passport-gold text-slate-950 shadow-xl hover:scale-[1.02] active:scale-95'
+                  }`}
+                >
+                  {isSubmitting ? 'Verifying Passport...' : 'Confirm Registration'}
+                </button>
+              </motion.div>
+            )}
+
+            {isSubmitted && (
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="p-8 bg-passport-navy text-white rounded-3xl text-center shadow-2xl border border-white/10"
+              >
+                <div className="w-12 h-12 bg-passport-gold rounded-full flex items-center justify-center mx-auto mb-4 scale-animation">
+                  <Heart className="w-6 h-6 text-slate-950 fill-current" />
+                </div>
+                <p className="text-[11px] font-black uppercase tracking-widest text-passport-gold mb-1">Boarding Confirmed</p>
+                <p className="text-sm font-medium italic opacity-80">
                   {rsvp === 'yes'
-                    ? "We are delighted to have you join this adventure!"
-                    : "We will miss you, but we understand. Best wishes!"}
+                    ? "We are delighted to have you join this adventure! See you at the gate."
+                    : "Confirmed. We will miss you, but we understand. Best wishes!"}
                 </p>
               </motion.div>
             )}
@@ -839,16 +833,16 @@ export default function App() {
         {!isOpen ? (
           <motion.div
             key="cover"
-            initial={{ scale: 0.8, opacity: 0, rotateY: 20 }}
-            animate={{ scale: 1, opacity: 1, rotateY: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{
               rotateY: -120,
               x: '-100%',
               opacity: 0,
               scale: 1.1,
-              transition: { duration: 1, ease: [0.4, 0, 0.2, 1] }
+              transition: { duration: 1.2, ease: [0.4, 0, 0.2, 1] }
             }}
-            className="z-30 w-[90vw] sm:w-full max-w-[440px]"
+            className="z-50 fixed inset-0 w-full h-full bg-black"
           >
             <PassportCover onOpen={() => setIsOpen(true)} />
           </motion.div>
