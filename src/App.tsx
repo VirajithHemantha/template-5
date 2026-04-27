@@ -92,6 +92,7 @@ const BackgroundMusic: React.FC = () => {
       <audio
         ref={audioRef}
         loop
+        preload="none"
         src="/BackgroundMusic.mp3"
       />
     </div>
@@ -410,6 +411,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
                 src="https://picsum.photos/seed/wedding-couple/400/600"
                 alt="The Couple"
                 className="w-full h-full object-cover"
+                loading="lazy"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-passport-navy/10 mix-blend-overlay" />
@@ -637,6 +639,7 @@ const VenuePage: React.FC<PageProps> = ({ onNext, onPrev }) => {
               src="https://images.squarespace-cdn.com/content/v1/673486fa93a5595a9db59659/47f953cc-a190-433e-b408-b0b287d18544/Screenshot+2024-11-18+at+7.18.34%E2%80%AFpm.png?format=1000w"
               alt="Venue"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+              loading="lazy"
               referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-passport-navy/90 via-passport-navy/20 to-transparent flex items-end p-4 md:p-8">
@@ -747,7 +750,7 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
   return (
     <div className="w-full h-full bg-white p-0 flex flex-col text-slate-900 relative overflow-hidden">
       {/* Premium Texture Overlay */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/pinstriped-suit.png')] opacity-[0.03] pointer-events-none" />
+      <div className="absolute inset-0 bg-[url('/pinstriped-suit.png')] opacity-[0.03] pointer-events-none" />
 
       {/* Perforated Edge Left */}
       <div className="absolute left-0 top-0 bottom-0 w-8 flex flex-col justify-around py-4 z-20">
