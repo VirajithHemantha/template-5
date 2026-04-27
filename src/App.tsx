@@ -228,34 +228,141 @@ const AnimatedFlightPaths = () => {
 
 const PassportCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   return (
-    <div className="w-full h-full relative cursor-pointer group" onClick={onOpen}>
-      <img
-        src="/1.png"
-        alt="Hiruni & Umesh Wedding Invitation"
-        className="w-full h-full object-cover"
-      />
+    <div 
+      className="w-full h-full flex items-center justify-center bg-[#050505] p-4 md:p-8 relative overflow-hidden stripe-pattern"
+      onClick={onOpen}
+    >
+      {/* Background Live Vertical Planes */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ 
+              y: i % 2 === 0 ? '-10%' : '110%', 
+              x: `${(i * 10) + 5}%`,
+              opacity: 0 
+            }}
+            animate={{ 
+              y: i % 2 === 0 ? '110%' : '-10%',
+              opacity: [0, 0.15, 0.15, 0] 
+            }}
+            transition={{
+              duration: 15 + Math.random() * 10,
+              repeat: Infinity,
+              ease: "linear",
+              delay: i * 1.5,
+              times: [0, 0.1, 0.9, 1]
+            }}
+            className="absolute"
+          >
+            <Plane 
+              className={`w-6 md:w-10 h-6 md:h-10 text-passport-gold/30 ${i % 2 === 0 ? 'rotate-180' : 'rotate-0'}`} 
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Background Ambient Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-gradient-to-b from-passport-gold/5 via-transparent to-transparent blur-[120px] pointer-events-none" />
       
-      {/* Interactive Hint */}
-      <motion.div
-        animate={{ opacity: [0.6, 1, 0.6], y: [0, -5, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 pointer-events-none"
+      <motion.div 
+        initial={{ scale: 0.9, opacity: 0, rotateY: 20 }}
+        animate={{ scale: 1, opacity: 1, rotateY: 0 }}
+        whileHover={{ scale: 1.02, rotateY: -5, transition: { duration: 0.5 } }}
+        whileTap={{ scale: 0.98 }}
+        className="relative w-full max-w-[420px] aspect-[1/1.5] leather-texture rounded-[2.5rem] premium-shadow border border-white/10 overflow-hidden cursor-pointer group flex flex-col items-center justify-between py-12 md:py-20 px-8 text-center"
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white/60 to-transparent" />
-        <p className="text-white text-[10px] uppercase tracking-[0.4em] font-black drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          Tap to Open
-        </p>
+        {/* Intricate Gold Border */}
+        <div className="absolute inset-6 border border-passport-gold/20 rounded-[1.8rem] pointer-events-none" />
+        <div className="absolute inset-[1.6rem] border border-passport-gold/10 rounded-[1.7rem] pointer-events-none" />
+        
+        {/* Top Section */}
+        <motion.div
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="relative z-10"
+        >
+          <h1 className="font-serif text-4xl md:text-6xl font-black tracking-[0.25em] gold-foil mb-3 drop-shadow-2xl">PASSPORT</h1>
+          <p className="font-serif text-[10px] md:text-xs tracking-[0.5em] text-passport-gold/60 uppercase font-bold">Wedding Invitation</p>
+        </motion.div>
+
+        {/* Central Emblem Section */}
+        <div className="relative w-full flex items-center justify-center my-8">
+          {/* Rotating Rings */}
+          <motion.div 
+            animate={{ rotate: 360 }}
+            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            className="absolute w-48 md:w-64 h-48 md:h-64 border-[0.5px] border-dashed border-passport-gold/30 rounded-full"
+          />
+          <motion.div 
+            animate={{ rotate: -360 }}
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            className="absolute w-40 md:w-56 h-40 md:h-56 border-[0.5px] border-passport-gold/20 rounded-full"
+          />
+          
+          {/* Main Compass */}
+          <div className="relative z-10 flex flex-col items-center">
+            <motion.div
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Heart className="w-6 md:w-8 h-6 md:h-8 text-passport-gold mb-3 fill-passport-gold/20 drop-shadow-[0_0_15px_rgba(197,160,89,0.5)]" />
+            </motion.div>
+            
+            <div className="flex items-center gap-4 md:gap-6">
+              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">H</span>
+              <div className="p-3 md:p-4 bg-passport-gold/5 rounded-full border border-passport-gold/20 backdrop-blur-sm">
+                <Compass className="w-10 md:w-16 h-10 md:h-16 text-passport-gold opacity-90 animate-spin-slow" />
+              </div>
+              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">U</span>
+            </div>
+            
+            <motion.div
+              animate={{ scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="animate-float"
+            >
+              <Plane className="w-6 md:w-8 h-6 md:h-8 text-passport-gold mt-4 rotate-45 drop-shadow-[0_0_10px_rgba(197,160,89,0.3)]" />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom Section */}
+        <motion.div
+          initial={{ y: -30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="relative z-10 w-full"
+        >
+          <div className="h-[1px] w-24 md:w-32 bg-gradient-to-r from-transparent via-passport-gold/40 to-transparent mx-auto mb-6" />
+          <h2 className="font-serif text-2xl md:text-3xl font-black tracking-[0.2em] text-passport-gold drop-shadow-lg">HIRUNI & UMESH</h2>
+          
+          <div className="mt-8 flex flex-col items-center">
+            <motion.div
+              animate={{ y: [0, 8, 0], opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+              className="flex flex-col items-center gap-2"
+            >
+              <div className="w-[1px] h-10 bg-gradient-to-b from-passport-gold/60 to-transparent" />
+              <span className="text-[9px] md:text-[10px] uppercase tracking-[0.6em] text-passport-gold/80 font-black">Tap to Enter</span>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Glossy Reflection */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-transparent pointer-events-none" />
+        
+        {/* Subtle Texture Overlay */}
+        <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none paper-texture" />
       </motion.div>
-      
-      {/* Subtle Darkening Overlay */}
-      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
     </div>
   );
 };
 
 const BioPage: React.FC<PageProps> = ({ onNext }) => {
   return (
-    <div className="w-full h-full bg-[#fcfaf7] paper-texture p-8 flex flex-col text-slate-900 relative overflow-hidden font-sans">
+    <div className="w-full h-full bg-[#fcfaf7] paper-texture p-8 flex flex-col text-slate-900 relative overflow-y-auto overflow-x-hidden font-sans custom-scrollbar">
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 bg-gradient-to-br from-passport-gold/10 via-white/5 to-transparent opacity-50 pointer-events-none" />
       <div className="absolute top-[-10%] right-[-10%] w-64 h-64 border-[0.5px] border-passport-gold/20 rounded-full animate-spin-slow opacity-20" />
@@ -417,14 +524,20 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           TKT&lt;ADVENTURE&lt;&lt;HIRUNI&lt;&lt;UMESH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />
           TKT20260813&lt;LKA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
         </div>
+        <div className="flex justify-between items-center pt-2">
+          <div className="flex gap-1">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-passport-gold' : 'bg-slate-200'}`} />
+            ))}
+          </div>
+          <button
+            onClick={onNext}
+            className="w-10 h-10 bg-passport-navy text-white rounded-full flex items-center justify-center hover:bg-passport-gold transition-all duration-300 shadow-lg group"
+          >
+            <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
       </div>
-
-      <button
-        onClick={onNext}
-        className="absolute bottom-6 right-6 w-14 h-14 bg-passport-navy text-white rounded-full flex items-center justify-center hover:bg-passport-gold transition-all duration-300 shadow-2xl group z-30"
-      >
-        <ChevronRight className="w-8 h-8 group-hover:translate-x-1 transition-transform" />
-      </button>
     </div>
   );
 };
@@ -545,7 +658,7 @@ const VenuePage: React.FC<PageProps> = ({ onNext, onPrev }) => {
             href="https://maps.app.goo.gl/krjuJw1PU6qgUEyf7"
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute -top-3 md:-top-4 -left-3 md:-left-4 bg-passport-navy text-passport-gold px-4 md:px-6 py-2 md:py-2.5 rounded-xl md:rounded-2xl text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl flex items-center gap-2 md:gap-3 hover:bg-passport-gold hover:text-passport-navy transition-all z-20 border border-white/10"
+            className="absolute top-3 left-3 md:-top-4 md:-left-4 bg-passport-navy text-passport-gold px-4 md:px-6 py-2 md:py-2.5 rounded-xl md:rounded-2xl text-[10px] md:text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl flex items-center gap-2 md:gap-3 hover:bg-passport-gold hover:text-passport-navy transition-all z-20 border border-white/10"
           >
             <Compass className="w-3 md:w-4 h-3 md:h-4 animate-spin-slow" />
             Live Coordinates
@@ -700,12 +813,18 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
           <div className="flex flex-col items-center justify-center px-2">
             <div className="w-full h-[1px] bg-slate-200 relative mb-1 md:mb-2 text-center">
               <motion.div
-                animate={{ left: ['0%', '100%'] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                animate={{ 
+                  left: ['0%', '100%'],
+                  rotate: [90, 450]
+                }}
+                transition={{ 
+                  left: { duration: 4, repeat: Infinity, ease: "linear" },
+                  rotate: { duration: 4, repeat: Infinity, ease: "linear" }
+                }}
                 className="absolute top-1/2 -translate-y-1/2"
               >
-                <div className="p-0.5 md:p-1 bg-white rounded-full">
-                  <Plane className="w-3 md:w-4 h-3 md:h-4 text-passport-gold rotate-90 fill-current opacity-80" />
+                <div className="p-0.5 md:p-1 bg-white rounded-full shadow-sm">
+                  <Plane className="w-3 md:w-4 h-3 md:h-4 text-passport-gold fill-current opacity-80" />
                 </div>
               </motion.div>
             </div>
@@ -867,6 +986,19 @@ export default function App() {
                   {pages[currentPage]}
                 </motion.div>
               </AnimatePresence>
+
+              {/* Central Rotating Compass (Middle Arrow) */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-[0.03]">
+                <motion.div
+                  animate={{ rotate: currentPage * 90 }}
+                  transition={{ type: "spring", damping: 15, stiffness: 50 }}
+                  className="w-full h-full flex items-center justify-center"
+                >
+                  <div className="animate-spin-slow">
+                    <Compass className="w-64 h-64 md:w-96 md:h-96 text-passport-gold" />
+                  </div>
+                </motion.div>
+              </div>
             </div>
 
             {/* Premium Glow Effect */}
