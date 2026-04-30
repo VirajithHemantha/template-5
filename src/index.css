@@ -35,14 +35,8 @@
 
 .flight-path {
   stroke-dasharray: 10;
-  animation: dash 20s linear infinite;
 }
 
-@keyframes dash {
-  to {
-    stroke-dashoffset: -1000;
-  }
-}
 
 .passport-shadow {
   box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.7), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
@@ -65,14 +59,8 @@
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmer 5s linear infinite;
 }
 
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
-}
 
 .premium-shadow {
   box-shadow: 
@@ -94,23 +82,14 @@
   pointer-events: none;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
 .animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  /* animation removed */
 }
 
 .animate-spin-slow {
-  animation: spin-slow 12s linear infinite;
+  /* animation removed */
 }
+
 
 .stripe-pattern {
   background-image: repeating-linear-gradient(
