@@ -403,7 +403,7 @@ const ItineraryPage: React.FC<PageProps> = ({ onNext, onPrev }) => {
     { time: '09:30 AM', title: 'Arrival of Guests', desc: 'From 9.30 A.M. Onwards', icon: <Wind className="w-4 h-4" /> },
     { time: '10:00 AM', title: 'Poruwa Ceremony', desc: 'Poruwa Ceremony at 10.00 A.M.', icon: <Heart className="w-4 h-4" /> },
     { time: '12:00 PM', title: 'Wedding Lunch', desc: 'Riverbank Chateau Hall', icon: <Globe className="w-4 h-4" /> },
-    { time: '02:00 PM', title: 'Grand Send Off', desc: 'Wishing the Couple!', icon: <Plane className="w-4 h-4" /> },
+    { time: '03:30 PM', title: 'Grand Send Off', desc: 'Wishing the Couple!', icon: <Plane className="w-4 h-4" /> },
   ];
 
   return (
