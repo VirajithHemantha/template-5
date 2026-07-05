@@ -171,12 +171,12 @@ const PassportCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
 
             
             <div className="flex items-center gap-4 md:gap-6">
-              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">H</span>
+              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">S</span>
               <div className="p-3 md:p-4 bg-passport-gold/5 rounded-full border border-passport-gold/20 backdrop-blur-sm">
                 <Compass className="w-10 md:w-16 h-10 md:h-16 text-passport-gold opacity-90" />
               </div>
 
-              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">U</span>
+              <span className="font-serif text-4xl md:text-6xl font-black text-passport-gold/90 drop-shadow-lg">W</span>
             </div>
             
             <div>
@@ -194,7 +194,7 @@ const PassportCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
           className="relative z-10 w-full"
         >
           <div className="h-[1px] w-24 md:w-32 bg-gradient-to-r from-transparent via-passport-gold/40 to-transparent mx-auto mb-6" />
-          <h2 className="font-serif text-2xl md:text-3xl font-black tracking-[0.2em] text-passport-gold drop-shadow-lg">HIRUNI & UMESH</h2>
+          <h2 className="font-serif text-2xl md:text-3xl font-black tracking-[0.2em] text-passport-gold drop-shadow-lg">SANDUNI & WARSHA</h2>
           
           <div className="mt-8 flex flex-col items-center">
             <div className="flex flex-col items-center gap-2">
@@ -227,7 +227,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
         {[...Array(15)].map((_, i) => (
           <div key={i} className="whitespace-nowrap font-mono text-[7px] tracking-[1em] py-2 uppercase">
             {[...Array(8)].map((_, j) => (
-              <span key={j} className="mr-12">Adventures of Hiruni & Umesh • 2026 •</span>
+              <span key={j} className="mr-12">Adventures of Sanduni & Warsha • 2026 •</span>
             ))}
           </div>
         ))}
@@ -244,7 +244,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           </motion.h2>
           <div className="flex flex-wrap items-center gap-2 md:gap-3 font-mono text-[7px] md:text-[8px] text-slate-400 font-bold uppercase tracking-widest">
             <span className="flex items-center gap-1 shrink-0"><Ticket className="w-2.5 h-2.5 text-passport-gold" /> Ticket No.</span>
-            <span className="text-passport-navy bg-passport-gold/10 px-2 py-0.5 rounded shrink-0">TKT-2026-08-13</span>
+            <span className="text-passport-navy bg-passport-gold/10 px-2 py-0.5 rounded shrink-0">TKT-2026-08-25</span>
           </div>
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
@@ -262,7 +262,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           >
             <div className="w-full h-full bg-slate-200 overflow-hidden relative transition-all duration-700">
               <img
-                src="/image0.jpeg"
+                src="https://images.pexels.com/photos/32745238/pexels-photo-32745238.jpeg"
                 alt="The Couple"
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -298,7 +298,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           <div className="space-y-4 relative z-10">
             <div className="relative">
               <p className="font-mono text-[7px] text-slate-400 uppercase font-black tracking-widest mb-1">Passenger 01 / Bride</p>
-              <h3 className="font-serif text-2xl md:text-3xl font-black text-passport-navy gold-gradient leading-none mb-1">HIRUNI</h3>
+              <h3 className="font-serif text-2xl md:text-3xl font-black text-passport-navy gold-gradient leading-none mb-1">SANDUNI</h3>
               <p className="font-serif italic text-[9px] md:text-[10px] text-slate-500 font-medium leading-tight">Daughter of Mr. & Mrs. Kumanayakage</p>
               <div className="absolute -right-2 top-0 opacity-10 hidden sm:block">
                 <Heart className="w-8 h-8 text-passport-gold" />
@@ -309,7 +309,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
 
             <div className="relative">
               <p className="font-mono text-[7px] text-slate-400 uppercase font-black tracking-widest mb-1">Passenger 02 / Groom</p>
-              <h3 className="font-serif text-2xl md:text-3xl font-black text-passport-navy gold-gradient leading-none mb-1">UMESH</h3>
+              <h3 className="font-serif text-2xl md:text-3xl font-black text-passport-navy gold-gradient leading-none mb-1">WARSHA</h3>
               <p className="font-serif italic text-[9px] md:text-[10px] text-slate-500 font-medium leading-tight">Son of Mr. & Mrs. Samanthuwa Wasam</p>
               <div className="absolute -right-2 top-0 opacity-10 hidden sm:block">
                 <Plane className="w-8 h-8 text-passport-navy" />
@@ -333,7 +333,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           <div className="flex justify-between items-end border-t border-slate-100 pt-2">
             <div>
               <p className="font-mono text-[7px] text-slate-400 uppercase font-black tracking-widest">Event Date</p>
-              <p className="font-sans text-[10px] md:text-xs font-black text-slate-700">13 AUG 2026</p>
+              <p className="font-sans text-[10px] md:text-xs font-black text-slate-700">25 AUG 2026</p>
             </div>
             <div className="text-right">
               <p className="font-mono text-[7px] text-slate-400 uppercase font-black tracking-widest">Day</p>
@@ -367,7 +367,7 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
       <div className="mt-auto space-y-3 relative z-10">
         <div className="flex justify-between items-end">
           <div className="w-32 h-10 border-b border-slate-200 flex items-center justify-center opacity-60">
-            <p className="font-serif italic text-[12px] text-slate-400">Hiruni & Umesh</p>
+            <p className="font-serif italic text-[12px] text-slate-400">Sanduni & Warsha</p>
           </div>
           <div className="opacity-30 scale-75 origin-right">
             <div className="border-[2px] border-red-600 rounded-lg p-1.5 flex flex-col items-center justify-center border-double rotate-[-12deg]">
@@ -377,8 +377,8 @@ const BioPage: React.FC<PageProps> = ({ onNext }) => {
           </div>
         </div>
         <div className="bg-slate-50/80 backdrop-blur-sm p-4 rounded-xl font-mono text-[10px] tracking-tight leading-none text-slate-400 border border-slate-200/50 shadow-inner group-hover:text-slate-600 transition-colors">
-          TKT&lt;ADVENTURE&lt;&lt;HIRUNI&lt;&lt;UMESH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />
-          TKT20260813&lt;LKA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+          TKT&lt;ADVENTURE&lt;&lt;SANDUNI&lt;&lt;WARSHA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />
+          TKT20260825&lt;LKA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
         </div>
         <div className="flex justify-between items-center pt-2">
           <div className="flex gap-1">
@@ -490,7 +490,7 @@ const VenuePage: React.FC<PageProps> = ({ onNext, onPrev }) => {
         <div className="relative group">
           <div className="aspect-[16/10] bg-slate-200 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-[0_20px_40px_-5px_rgba(0,0,0,0.2)] relative border-[4px] md:border-[8px] border-white">
             <img
-              src="https://images.squarespace-cdn.com/content/v1/673486fa93a5595a9db59659/47f953cc-a190-433e-b408-b0b287d18544/Screenshot+2024-11-18+at+7.18.34%E2%80%AFpm.png?format=1000w"
+              src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGGHDThwGOoIfxJOH98DbjGJL6nFUDJdwq8He7A3C40_h3WAwFIhLbz5oEHpiBEyhkJNKnKKbEFqGC2U_WhLHeB54oIaW29gy5aNXglaxYQpyMCndOFkyNHdskhfcvPz5QJrJ8G4Bf1TJI=s1360-w1360-h1020-rw"
               alt="Venue"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
               loading="lazy"
@@ -498,21 +498,21 @@ const VenuePage: React.FC<PageProps> = ({ onNext, onPrev }) => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-passport-navy/90 via-passport-navy/20 to-transparent flex items-end p-4 md:p-8">
               <div className="space-y-1 md:space-y-2">
-                <p className="text-passport-gold text-lg md:text-2xl font-serif font-black tracking-tight drop-shadow-lg italic">Vinrich Lake Resort</p>
+                <p className="text-passport-gold text-lg md:text-2xl font-serif font-black tracking-tight drop-shadow-lg italic">Cinnamon Grand Colombo</p>
                 <a
-                  href="https://maps.app.goo.gl/krjuJw1PU6qgUEyf7"
+                  href="https://www.google.com/maps/search/?api=1&query=Cinnamon+Grand+Colombo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/80 text-[9px] md:text-[11px] font-bold flex items-center gap-2 hover:text-white transition-all transform hover:translate-x-1"
                 >
                   <Navigation className="w-3 md:w-3.5 h-3 md:h-3.5 text-passport-gold" />
-                  PILIYANDALA [RIVERBANK CHATEAU HALL)
+                  COLOMBO
                 </a>
               </div>
             </div>
           </div>
           <a
-            href="https://maps.app.goo.gl/krjuJw1PU6qgUEyf7"
+            href="https://www.google.com/maps/search/?api=1&query=Cinnamon+Grand+Colombo"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute top-3 left-3 md:-top-4 md:-left-4 bg-passport-navy text-passport-gold px-4 md:px-6 py-2 md:py-2.5 rounded-xl md:rounded-2xl text-[10px] md:text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl flex items-center gap-2 md:gap-3 hover:bg-passport-gold hover:text-passport-navy transition-all z-20 border border-white/10"
@@ -656,7 +656,7 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
           <div className="text-right">
             <p className="font-mono text-[7px] md:text-[8px] text-slate-400 uppercase font-black mb-1 md:mb-2 tracking-widest">Ticket ID</p>
             <div className="bg-slate-50 px-2 md:px-4 py-0.5 md:py-1 rounded-full">
-              <p className="font-mono text-sm md:text-xl font-black text-passport-gold">H&U-2026</p>
+              <p className="font-mono text-sm md:text-xl font-black text-passport-gold">S&W-2026</p>
             </div>
           </div>
         </div>
@@ -697,7 +697,7 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
         <div className="space-y-6 md:space-y-10 relative z-10">
           <div className="flex flex-col items-center gap-1 md:gap-2">
             <p className="text-center font-serif italic text-slate-500 text-sm md:text-lg">Presence is the Gift</p>
-            <p className="text-center font-mono text-[7px] md:text-[9px] text-slate-400 uppercase font-black tracking-widest">Confirm arrival by 13 AUG 2026</p>
+            <p className="text-center font-mono text-[7px] md:text-[9px] text-slate-400 uppercase font-black tracking-widest">Confirm arrival by 25 AUG 2026</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 md:gap-8 sm:px-4">
@@ -773,7 +773,7 @@ const BoardingPass: React.FC<PageProps> = ({ onPrev }) => {
         <div className="mt-auto pt-16 flex flex-col items-center gap-6">
           <div className="w-full h-24 bg-[url('https://www.transparenttextures.com/patterns/barcode.png')] opacity-20 grayscale transition-all hover:opacity-40" />
           <div className="flex flex-col items-center gap-1">
-            <p className="font-mono text-[9px] text-slate-300 tracking-[1.2em] uppercase font-bold">20260813HIRUNIUMESH</p>
+            <p className="font-mono text-[9px] text-slate-300 tracking-[1.2em] uppercase font-bold">20260825SANDUNIWARSHA</p>
             <p className="font-mono text-[6px] text-slate-200 uppercase tracking-widest">Validated by Eternal Travel Authority</p>
           </div>
         </div>
